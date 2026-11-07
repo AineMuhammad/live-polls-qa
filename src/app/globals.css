@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Rebrand by changing these values; components only use them
+ * through the Tailwind theme below (bg-surface, text-muted, bg-ink, text-primary, ...).
+ *
+ *   --primary   brand accent: charts, focus rings, links, live and selected states
+ *   --ink       strong neutral used for primary buttons
+ *
+ * Text/background pairs meet WCAG AA contrast in every theme.
+ */
+:root {
+  --background: #fafafa;
+  --surface: #ffffff;
+  --surface-muted: #f4f4f5;
+  --surface-raised: #ffffff;
+  --border: #e8e8eb;
+  --border-strong: #d4d4d8;
+  --foreground: #09090b;
+  --muted: #5d5d68;
+  --ink: #18181b;
+  --ink-hover: #2e2e33;
+  --on-ink: #ffffff;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-soft: #eef0ff;
+  --primary-muted: #c7caf8;
+  --on-primary: #ffffff;
+  --success: #157f3c;
+  --success-soft: #ecfbf1;
+  --warning: #9a5b07;
+  --warning-soft: #fdf6e7;
+  --danger: #c0271d;
+  --danger-soft: #fdf0ef;
+  --radius: 0.875rem;
+  --shadow-xs-value: 0 1px 2px rgb(9 9 11 / 0.05);
+  --shadow-card-value: 0 1px 2px rgb(9 9 11 / 0.04), 0 1px 3px rgb(9 9 11 / 0.04);
+  --shadow-lift-value: 0 12px 32px -12px rgb(9 9 11 / 0.18), 0 2px 6px rgb(9 9 11 / 0.05);
+  --glow: rgb(79 70 229 / 0.12);
+  --grid-line: rgb(9 9 11 / 0.045);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #09090b;
+    --surface: #111114;
+    --surface-muted: #1a1a1f;
+    --surface-raised: #16161a;
+    --border: #232329;
+    --border-strong: #34343c;
+    --foreground: #fafafa;
+    --muted: #a3a3ad;
+    --ink: #fafafa;
+    --ink-hover: #e4e4e7;
+    --on-ink: #09090b;
+    --primary: #8f8cff;
+    --primary-hover: #a7a5ff;
+    --primary-soft: #1f1d3d;
+    --primary-muted: #3a3773;
+    --on-primary: #09090b;
+    --success: #4ade80;
+    --success-soft: #0d2617;
+    --warning: #fbbf24;
+    --warning-soft: #2a1f08;
+    --danger: #f87171;
+    --danger-soft: #331414;
+    --shadow-xs-value: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-card-value: 0 1px 2px rgb(0 0 0 / 0.35);
+    --shadow-lift-value: 0 16px 40px -12px rgb(0 0 0 / 0.6);
+    --glow: rgb(143 140 255 / 0.14);
+    --grid-line: rgb(255 255 255 / 0.04);
+    color-scheme: dark;
+  }
+}
+
+/* The projector view is always dark for legibility at a distance. */
+.theme-presenter {
+  --background: #07070a;
+  --surface: #101015;
+  --surface-muted: #1a1a21;
+  --surface-raised: #14141a;
+  --border: #23232c;
+  --border-strong: #363642;
+  --foreground: #fafafa;
+  --muted: #a9a9b6;
+  --ink: #fafafa;
+  --ink-hover: #e4e4e7;
+  --on-ink: #07070a;
+  --primary: #8f8cff;
+  --primary-hover: #a7a5ff;
+  --primary-soft: #1f1d3d;
+  --primary-muted: #3d3a7a;
+  --on-primary: #07070a;
+  --success: #4ade80;
+  --success-soft: #0d2617;
+  --warning: #fbbf24;
+  --warning-soft: #2a1f08;
+  --glow: rgb(143 140 255 / 0.16);
+  --grid-line: rgb(255 255 255 / 0.035);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-ink: var(--ink);
+  --color-ink-hover: var(--ink-hover);
+  --color-on-ink: var(--on-ink);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-muted: var(--primary-muted);
+  --color-on-primary: var(--on-primary);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --radius-card: var(--radius);
+  --shadow-xs: var(--shadow-xs-value);
+  --shadow-card: var(--shadow-card-value);
+  --shadow-lift: var(--shadow-lift-value);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--primary-muted);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Faint grid with a soft brand glow, used behind hero areas. */
+  .backdrop-grid {
+    background-image:
+      radial-gradient(ellipse 60% 50% at 50% 0%, var(--glow), transparent 70%),
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      48px 48px,
+      48px 48px;
+    mask-image: linear-gradient(to bottom, black 40%, transparent);
+  }
+
+  dialog::backdrop {
+    background: rgb(9 9 11 / 0.45);
+    backdrop-filter: blur(2px);
+  }
+}
