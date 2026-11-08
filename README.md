@@ -1,6 +1,6 @@
 # Live Polls & Q&A Starter Kit
 
-A self-hosted alternative to Slido for live audience polls and Q&A, built on Next.js, Postgres and Server-Sent Events. Hosts sign in with an email magic link or Google, create an event, and share a short join code and QR code. Attendees join from their phone without an account. They vote on live polls (single choice, multiple choice, word cloud, 1–5 rating), ask questions and upvote others. Results update instantly on every phone, the host console and a full-screen presenter view. You don't need Pusher, Ably or any separate realtime service: Postgres `LISTEN/NOTIFY` fans out updates and the app streams them over SSE. The kit deploys to Vercel and Neon in a few minutes.
+Self-hosted live audience polls and Q&A, built on Next.js, Postgres and Server-Sent Events. Hosts sign in with an email magic link or Google, create an event, and share a short join code and QR code. Attendees join from their phone without an account. They vote on live polls (single choice, multiple choice, word cloud, 1–5 rating), ask questions and upvote others. Results update instantly on every phone, the host console and a full-screen presenter view. You don't need Pusher, Ably or any separate realtime service: Postgres `LISTEN/NOTIFY` fans out updates and the app streams them over SSE. The kit deploys to Vercel and Neon in a few minutes.
 
 ## Screenshots
 
@@ -162,4 +162,4 @@ docs/                          Screenshots
 
 ## License
 
-See [LICENSE.md](LICENSE.md).
+Commercial license — see [LICENSE.md](LICENSE.md). Not for redistribution or resale as source code.
